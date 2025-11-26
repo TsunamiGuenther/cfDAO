@@ -1,0 +1,26 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "python.linting.pylintEnabled": true,
+        "python.linting.enabled": true,
+        "python.analysis.extraPaths": [
+            "/home/tsunami/Schreibtisch/Odoo18/odoo"
+        ],
+        "python.defaultInterpreterPath": "/home/tsunami/Schreibtisch/Odoo18/.venv/bin/python",
+        "files.associations": {
+            ".pylintrc": "ini",
+            "*.pylintrc": "ini"
+        },
+        "python.analysis.typeCheckingMode": "basic"
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python",
+            "ms-python.pylint"
+        ]
+    }
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Stock Picking Form View Inheritance -->
+        <record id="view_picking_form_inherit_disposition" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherit.disposition</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="disposition_id" invisible="not disposition_id"/>
+                    <field name="vehicle_id" invisible="not vehicle_id"/>
+                </xpath>
+                <xpath expr="//page[@name='extra']" position="inside">
+                    <group string="Disposition Info">
+                        <field name="shipping_volume"/>
+                        <field name="is_vehicle_operation" invisible="1"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Stock Picking List View Inheritance -->
+        <record id="view_picking_tree_inherit_disposition" model="ir.ui.view">
+            <field name="name">stock.picking.list.inherit.disposition</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.vpicktree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="disposition_id" optional="hide"/>
+                    <field name="shipping_volume" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Server Action to Create Disposition -->
+        <record id="action_create_disposition_from_picking" model="ir.actions.server">
+            <field name="name">Create Disposition</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="binding_model_id" ref="stock.model_stock_picking"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = records.action_create_disposition()
+            </field>
+        </record>
+
+    </data>
+</odoo>

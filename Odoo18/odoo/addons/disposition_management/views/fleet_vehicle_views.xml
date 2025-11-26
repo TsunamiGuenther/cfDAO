@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Fleet Vehicle Form View Extension -->
+        <record id="fleet_vehicle_view_form_disposition" model="ir.ui.view">
+            <field name="name">fleet.vehicle.form.disposition</field>
+            <field name="model">fleet.vehicle</field>
+            <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='note']" position="after">
+                    <page name="mobile_warehouse" string="Mobile Warehouse" invisible="not is_mobile_warehouse">
+                        <group>
+                            <group string="Warehouse Configuration">
+                                <field name="is_mobile_warehouse" readonly="1"/>
+                                <field name="stock_location_id" readonly="1"/>
+                                <field name="disposition_status"/>
+                            </group>
+                            <group string="Individual Capacity">
+                                <field name="max_weight_capacity"/>
+                                <field name="max_volume_capacity"/>
+                            </group>
+                        </group>
+                        
+                        <!-- Truck-Trailer Combination Section -->
+                        <group string="Truck-Trailer Combination">
+                            <group string="Combination Status">
+                                <field name="is_combined_unit" readonly="1"/>
+                                <field name="attached_trailer_id" invisible="model_id.vehicle_type != 'truck'" 
+                                       options="{'no_create': True}"/>
+                                <field name="attached_truck_id" invisible="model_id.vehicle_type != 'trailer'" 
+                                       options="{'no_create': True}"/>
+                                <field name="combination_partner_id" readonly="1" 
+                                       invisible="not is_combined_unit"/>
+                            </group>
+                            <group string="Combined Capacity" invisible="not is_combined_unit or model_id.vehicle_type != 'truck'">
+                                <field name="combined_max_weight_capacity" readonly="1"/>
+                                <field name="combined_max_volume_capacity" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group string="Effective Capacity">
+                                <field name="effective_max_weight_capacity" readonly="1"/>
+                                <field name="effective_max_volume_capacity" readonly="1"/>
+                            </group>
+                            <group string="Current Load">
+                                <field name="current_weight_load"/>
+                                <field name="current_volume_load"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group string="Utilization">
+                                <field name="weight_utilization" widget="percentage"/>
+                                <field name="volume_utilization" widget="percentage"/>
+                            </group>
+                        </group>
+                        
+                        <div class="oe_button_box">
+                            <button name="action_view_stock" type="object" 
+                                    class="oe_stat_button" icon="fa-cubes"
+                                    invisible="not stock_location_id">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">View Stock</span>
+                                </div>
+                            </button>
+                            <button name="action_load_goods" type="object" 
+                                    class="oe_stat_button" icon="fa-upload"
+                                    invisible="not stock_location_id">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Load Goods</span>
+                                </div>
+                            </button>
+                            <button name="action_unload_goods" type="object" 
+                                    class="oe_stat_button" icon="fa-download"
+                                    invisible="not stock_location_id">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Unload Goods</span>
+                                </div>
+                            </button>
+                            
+                            <!-- Truck-specific buttons -->
+                            <button name="action_attach_trailer" type="object" 
+                                    class="oe_stat_button" icon="fa-link"
+                                    invisible="model_id.vehicle_type != 'truck' or attached_trailer_id">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Attach Trailer</span>
+                                </div>
+                            </button>
+                            <button name="action_detach_trailer" type="object" 
+                                    class="oe_stat_button" icon="fa-unlink"
+                                    invisible="model_id.vehicle_type != 'truck' or not attached_trailer_id">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Detach Trailer</span>
+                                </div>
+                            </button>
+                            
+                            <!-- Trailer-specific buttons -->
+                            <button name="action_attach_to_truck" type="object" 
+                                    class="oe_stat_button" icon="fa-link"
+                                    invisible="model_id.vehicle_type != 'trailer' or attached_truck_id">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Attach to Truck</span>
+                                </div>
+                            </button>
+                            <button name="action_detach_from_truck" type="object" 
+                                    class="oe_stat_button" icon="fa-unlink"
+                                    invisible="model_id.vehicle_type != 'trailer' or not attached_truck_id">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Detach from Truck</span>
+                                </div>
+                            </button>
+                        </div>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Fleet Vehicle Tree View Extension -->
+        <record id="fleet_vehicle_view_tree_disposition" model="ir.ui.view">
+            <field name="name">fleet.vehicle.tree.disposition</field>
+            <field name="model">fleet.vehicle</field>
+            <field name="inherit_id" ref="fleet.fleet_vehicle_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='model_id']" position="after">
+                    <field name="is_mobile_warehouse" optional="hide"/>
+                    <field name="disposition_status" optional="show"/>
+                    <field name="is_combined_unit" optional="hide"/>
+                    <field name="attached_trailer_id" optional="hide"/>
+                    <field name="attached_truck_id" optional="hide"/>
+                    <field name="effective_max_weight_capacity" optional="hide"/>
+                    <field name="effective_max_volume_capacity" optional="hide"/>
+                    <field name="weight_utilization" widget="percentage" optional="hide"/>
+                    <field name="volume_utilization" widget="percentage" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Mobile Warehouses Kanban View -->
+        <record id="fleet_vehicle_view_kanban_mobile_warehouse" model="ir.ui.view">
+            <field name="name">fleet.vehicle.kanban.mobile.warehouse</field>
+            <field name="model">fleet.vehicle</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="disposition_status">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="license_plate"/>
+                    <field name="model_id"/>
+                    <field name="disposition_status"/>
+                    <field name="weight_utilization"/>
+                    <field name="volume_utilization"/>
+                    <field name="current_weight_load"/>
+                    <field name="current_volume_load"/>
+                    <field name="max_weight_capacity"/>
+                    <field name="max_volume_capacity"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                            <br/>
+                                            <span class="o_kanban_record_subtitle">
+                                                <field name="license_plate"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <field name="model_id"/>
+                                        <div class="mt8">
+                                            <div class="o_field_widget">
+                                                Weight: <t t-esc="record.current_weight_load.value"/>kg / <t t-esc="record.max_weight_capacity.value"/>kg
+                                                (<t t-esc="Math.round(record.weight_utilization.value)"/>%)
+                                            </div>
+                                            <div class="o_field_widget">
+                                                Volume: <t t-esc="record.current_volume_load.value"/>m³ / <t t-esc="record.max_volume_capacity.value"/>m³
+                                                (<t t-esc="Math.round(record.volume_utilization.value)"/>%)
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Mobile Warehouses Action -->
+        <record id="action_fleet_vehicle_mobile_warehouse" model="ir.actions.act_window">
+            <field name="name">Mobile Warehouses</field>
+            <field name="res_model">fleet.vehicle</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('is_mobile_warehouse', '=', True)]</field>
+            <field name="context">{'search_default_group_by_disposition_status': 1}</field>
+            <field name="view_id" ref="fleet_vehicle_view_kanban_mobile_warehouse"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No mobile warehouses found!
+                </p>
+                <p>
+                    Mobile warehouses are trucks and trailers that can store goods.
+                    They appear here automatically when you create truck or trailer vehicles.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

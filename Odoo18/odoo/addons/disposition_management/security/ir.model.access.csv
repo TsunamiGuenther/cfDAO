@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_disposition_order_user,disposition.order.user,model_disposition_order,stock.group_stock_user,1,1,1,0
+access_disposition_order_manager,disposition.order.manager,model_disposition_order,stock.group_stock_manager,1,1,1,1
+access_disposition_order_line_user,disposition.order.line.user,model_disposition_order_line,stock.group_stock_user,1,1,1,0
+access_disposition_order_line_manager,disposition.order.line.manager,model_disposition_order_line,stock.group_stock_manager,1,1,1,1
+access_disposition_route_user,disposition.route.user,model_disposition_route,stock.group_stock_user,1,0,0,0
+access_disposition_route_manager,disposition.route.manager,model_disposition_route,stock.group_stock_manager,1,1,1,1
+access_disposition_route_waypoint_user,disposition.route.waypoint.user,model_disposition_route_waypoint,stock.group_stock_user,1,0,0,0
+access_disposition_route_waypoint_manager,disposition.route.waypoint.manager,model_disposition_route_waypoint,stock.group_stock_manager,1,1,1,1

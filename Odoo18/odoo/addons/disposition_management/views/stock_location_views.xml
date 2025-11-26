@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Stock Location Form View Extension -->
+        <record id="stock_location_view_form_vehicle" model="ir.ui.view">
+            <field name="name">stock.location.form.vehicle</field>
+            <field name="model">stock.location</field>
+            <field name="inherit_id" ref="stock.view_location_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='additional_info']" position="after">
+                    <group name="vehicle_info" string="Vehicle Information" invisible="not is_vehicle_location">
+                        <field name="is_vehicle_location" invisible="1"/>
+                        <field name="vehicle_id" readonly="1"/>
+                        <field name="vehicle_disposition_status" readonly="1"/>
+                        <field name="vehicle_weight_utilization" widget="percentage" readonly="1"/>
+                        <field name="vehicle_volume_utilization" widget="percentage" readonly="1"/>
+                    </group>
+                </xpath>
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_view_vehicle" type="object" 
+                            class="oe_stat_button" icon="fa-truck"
+                            invisible="not vehicle_id">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Vehicle</span>
+                        </div>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Stock Location Tree View Extension -->
+        <record id="stock_location_view_tree_vehicle" model="ir.ui.view">
+            <field name="name">stock.location.tree.vehicle</field>
+            <field name="model">stock.location</field>
+            <field name="inherit_id" ref="stock.view_location_tree2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='usage']" position="after">
+                    <field name="is_vehicle_location" optional="hide"/>
+                    <field name="vehicle_id" optional="hide"/>
+                    <field name="vehicle_disposition_status" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vehicle Locations Action -->
+        <record id="action_stock_location_vehicle" model="ir.actions.act_window">
+            <field name="name">Vehicle Locations</field>
+            <field name="res_model">stock.location</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('is_vehicle_location', '=', True)]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No vehicle locations found!
+                </p>
+                <p>
+                    Vehicle locations are automatically created when you set up
+                    trucks and trailers as mobile warehouses.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

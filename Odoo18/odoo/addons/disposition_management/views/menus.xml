@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Main Disposition Menu -->
+        <menuitem id="menu_disposition_management_root"
+                  name="Disposition"
+                  sequence="45"
+                  web_icon="disposition_management,static/description/icon.png"/>
+
+        <!-- Operations Menu -->
+        <menuitem id="menu_disposition_operations"
+                  name="Operations"
+                  parent="menu_disposition_management_root"
+                  sequence="10"/>
+
+        <menuitem id="menu_disposition_orders"
+                  name="Disposition Orders"
+                  parent="menu_disposition_operations"
+                  action="action_disposition_order"
+                  sequence="10"/>
+
+        <!-- Fleet Menu -->
+        <menuitem id="menu_disposition_fleet"
+                  name="Fleet"
+                  parent="menu_disposition_management_root"
+                  sequence="20"/>
+
+        <menuitem id="menu_mobile_warehouses"
+                  name="Mobile Warehouses"
+                  parent="menu_disposition_fleet"
+                  action="action_fleet_vehicle_mobile_warehouse"
+                  sequence="10"/>
+
+        <!-- Inventory Menu -->
+        <menuitem id="menu_disposition_inventory"
+                  name="Inventory"
+                  parent="menu_disposition_management_root"
+                  sequence="30"/>
+
+        <menuitem id="menu_vehicle_locations"
+                  name="Vehicle Locations"
+                  parent="menu_disposition_inventory"
+                  action="action_stock_location_vehicle"
+                  sequence="10"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_disposition_configuration"
+                  name="Configuration"
+                  parent="menu_disposition_management_root"
+                  sequence="90"/>
+
+    </data>
+</odoo>

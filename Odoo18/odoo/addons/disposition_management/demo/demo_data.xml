@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Demo Products for Testing -->
+        <record id="product_demo_pallets" model="product.product">
+            <field name="name">Pallets</field>
+            <field name="type">product</field>
+            <field name="weight">25.0</field>
+            <field name="volume">1.2</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        </record>
+
+        <record id="product_demo_boxes" model="product.product">
+            <field name="name">Cardboard Boxes</field>
+            <field name="type">product</field>
+            <field name="weight">5.0</field>
+            <field name="volume">0.05</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        </record>
+
+        <!-- Demo Partners -->
+        <record id="partner_demo_supplier" model="res.partner">
+            <field name="name">Demo Supplier GmbH</field>
+            <field name="is_company">1</field>
+            <field name="supplier_rank">1</field>
+            <field name="street">Lieferantenstraße 123</field>
+            <field name="city">Hamburg</field>
+            <field name="zip">20095</field>
+            <field name="country_id" ref="base.de"/>
+        </record>
+
+        <record id="partner_demo_customer" model="res.partner">
+            <field name="name">Demo Customer AG</field>
+            <field name="is_company">1</field>
+            <field name="customer_rank">1</field>
+            <field name="street">Kundenweg 456</field>
+            <field name="city">München</field>
+            <field name="zip">80331</field>
+            <field name="country_id" ref="base.de"/>
+        </record>
+
+        <!-- Demo Driver -->
+        <record id="partner_demo_driver" model="res.partner">
+            <field name="name">Max Mustermann</field>
+            <field name="is_company">0</field>
+            <field name="function">LKW-Fahrer</field>
+        </record>
+
+    </data>
+</odoo>
