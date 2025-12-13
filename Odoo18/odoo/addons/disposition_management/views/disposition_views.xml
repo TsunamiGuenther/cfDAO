@@ -9,8 +9,8 @@
             <field name="arch" type="xml">
                 <list editable="bottom">
                     <field name="sequence" widget="handle"/>
-                    <field name="picking_id"/>
-                    <field name="partner_id"/>
+                    <field name="picking_id" options="{'no_create': True}"/>
+                    <field name="partner_id" options="{'no_create': True, 'no_open': True}"/>
                     <field name="partner_address"/>
                     <field name="weight" sum="Total Weight"/>
                     <field name="volume" sum="Total Volume"/>
