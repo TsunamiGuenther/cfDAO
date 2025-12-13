@@ -194,7 +194,7 @@
         <record id="action_fleet_vehicle_mobile_warehouse" model="ir.actions.act_window">
             <field name="name">Mobile Warehouses</field>
             <field name="res_model">fleet.vehicle</field>
-            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_mode">kanban,list,form</field>
             <field name="domain">[('is_mobile_warehouse', '=', True)]</field>
             <field name="context">{'search_default_group_by_disposition_status': 1}</field>
             <field name="view_id" ref="fleet_vehicle_view_kanban_mobile_warehouse"/>
